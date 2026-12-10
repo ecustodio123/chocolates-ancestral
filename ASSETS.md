@@ -17,7 +17,7 @@
 - [Atención al cliente](https://chocolatecuscoperu.pe/atencion-al-cliente/). Correo y enlaces a redes publicados por la marca. Los números publicados varían según la página.
 - [Productos](https://chocolatecuscoperu.pe/productos/). La respuesta oficial devolvió HTTP 200 con el cuerpo vacío durante la revisión.
 
-Las fotografías de empaques del sitio oficial se consultaron como referencia documental. Su incorporación a la demo queda pendiente de autorización. El catálogo distingue sus imágenes gastronómicas referenciales de los espacios reservados para fotos de empaque. Las familias son una organización editorial de la demo.
+Las fotografías de empaques del sitio oficial se consultaron como referencia documental. Su incorporación queda pendiente de autorización. En el catálogo, algunas fichas muestran bodegones gastronómicos y las demás usan un icono de montaña. Las familias son una organización editorial de la demo.
 
 ## Indicaciones de generación
 

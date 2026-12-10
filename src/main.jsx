@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation, useSearchParams } from 'react-router-dom'
 import {
-  Bean, ChevronRight, ImageOff, Mail, MapPin,
+  Bean, ChevronRight, Mail, MapPin,
   Menu, Mountain, Search, Wheat, X,
 } from 'lucide-react'
 import '@fontsource-variable/cormorant-garamond/wght.css'
@@ -147,7 +147,6 @@ function Hero() {
               alt="Trozos de chocolate oscuro junto a mazorcas de cacao"
               width="1440" height="960" fetchPriority="high"
             />
-            <figcaption>Imagen referencial</figcaption>
           </figure>
         </div>
       </section>
@@ -178,19 +177,13 @@ function ProductImage({ product, eager = false }) {
   return (
     <figure className={'product-image tint-' + product.category}>
       {hasImage ? (
-        <>
-          <img
-            src={'/images/products/' + product.image + '.webp'}
-            alt={product.alt} width="500" height="500" loading={eager ? 'eager' : 'lazy'}
-            onError={() => setFailed(true)}
-          />
-          <figcaption>Imagen referencial</figcaption>
-        </>
+        <img
+          src={'/images/products/' + product.image + '.webp'}
+          alt={product.alt} width="500" height="500" loading={eager ? 'eager' : 'lazy'}
+          onError={() => setFailed(true)}
+        />
       ) : (
-        <div className="image-placeholder">
-          <ImageOff aria-hidden="true" size={27} strokeWidth={1.25} />
-          <span>Foto del empaque pendiente</span>
-        </div>
+        <Mountain className="image-placeholder" aria-hidden="true" size={38} strokeWidth={1.15} />
       )}
     </figure>
   )
@@ -286,8 +279,7 @@ function Story() {
     <section id="historia" className="story" tabIndex={-1}>
       <div className="container story-grid">
         <figure className="story-photo">
-          <img src="/images/editorial/cusco.webp" alt="Vista referencial de techos de teja y montañas andinas en Cusco" width="960" height="720" loading="lazy" />
-          <figcaption>Imagen referencial de Cusco</figcaption>
+          <img src="/images/editorial/cusco.webp" alt="Techos de teja y montañas andinas" width="960" height="720" loading="lazy" />
         </figure>
         <div className="story-copy">
           <SectionHeading label="Nuestras raíces" title="Desde Cusco, una identidad propia." />
@@ -309,7 +301,6 @@ function CategoryGallery() {
           <Link key={category.id} className="category-link" to={'/productos?categoria=' + category.id}>
             <figure className={'category-image tint-' + category.id}>
               <img src={'/images/products/' + category.image + '.webp'} alt="" width="500" height="500" loading="lazy" />
-              <figcaption>Imagen referencial</figcaption>
             </figure>
             <span>{category.title} <ChevronRight size={16} aria-hidden="true" /></span>
           </Link>
@@ -452,7 +443,7 @@ function Catalog() {
           </label>
         </div>
         <div className="catalog-meta">
-          <p role="status">{items.length} {items.length === 1 ? 'referencia' : 'referencias'} en la demo</p>
+          <p role="status">{items.length} {items.length === 1 ? 'resultado' : 'resultados'}</p>
           {(category || query) && <button type="button" className="text-link" onClick={reset}><X size={16} aria-hidden="true" /> Limpiar filtros</button>}
         </div>
         {items.length > 0
